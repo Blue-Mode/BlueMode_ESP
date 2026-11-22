@@ -2905,32 +2905,29 @@ end
 -- AddChatEntry function is defined later in this block.
 local AddChatEntry
 local function EncodeErrorLanguage(text)
- -- Error is a local letter-substitution style, not a machine-translation language.
- local replacements={a="4",i="1",e="3",t="†",s="$",n="Ñ",x="×",g="@",o="0",l="|",["?"]="¿"}
+ -- ERROR LANGUAGE: fictional visual substitution alphabet (not encryption).
+ -- Uppercase and lowercase letters use the same symbols.
+ local replacements={
+  a="4", b="8", c="€", d="Ð", e="3", f="₣", g="@", h="}{",
+  i="1", j="_|", k="Ҡ", l="/", m="₥", n="Ñ", o="0", p="¶",
+  q="Ø", r="®", s="$", t="†", u="µ", v="√", w="Ш", x="×",
+  y="¥", z="Ƶ", ["?"]="¿"
+ }
  return (tostring(text):gsub("[%a?]",function(char)
   return replacements[char:lower()] or char
  end))
 end
 local function EncodeDemonicLanguage(text)
- -- Fictional Demonic substitution alphabet with separate uppercase/lowercase letters
- -- and digit glyphs. This is a visual encoding, not a real-world language or encryption.
- local lower={
-  a="ɑ",b="ь",c="ϲ",d="đ",e="ɛ",f="ғ",g="ɡ",h="ҥ",i="ɪ",j="ʝ",
-  k="ҡ",l="ł",m="м",n="и",o="ø",p="р",q="զ",r="я",s="ѕ",t="т",
-  u="υ",v="ν",w="ш",x="х",y="у",z="ᴢ"
+ -- CURSED DEMONIC alphabet: readable one-character substitutions.
+ -- Uppercase and lowercase use the same glyphs; digits remain unchanged.
+ local replacements={
+  a="Ⱥ", b="Ƀ", c="Ƈ", d="Đ", e="Ɇ", f="₣", g="Ǥ", h="Ħ",
+  i="Ɨ", j="Ɉ", k="Ҡ", l="Ł", m="₥", n="₦", o="Ø", p="₱",
+  q="Ҩ", r="Ɍ", s="₴", t="Ŧ", u="Ʉ", v="Ṽ", w="₩", x="Ӿ",
+  y="¥", z="Ƶ"
  }
- local upper={
-  A="Λ",B="Ɓ",C="Ͼ",D="Ð",E="Ξ",F="Ғ",G="Ǥ",H="Ң",I="Ɨ",J="Ɉ",
-  K="Ҡ",L="Ł",M="Ϻ",N="И",O="Ø",P="Ҏ",Q="Ҩ",R="Я",S="Ϟ",T="Ŧ",
-  U="Ц",V="Ѵ",W="Ш",X="Ж",Y="Ұ",Z="Ƶ"
- }
- -- Keep numbers readable in Demonic mode; only letters are stylized.
- local digits={ ["0"]="0",["1"]="1",["2"]="2",["3"]="3",["4"]="4",
-  ["5"]="5",["6"]="6",["7"]="7",["8"]="8",["9"]="9" }
- return (tostring(text):gsub("[A-Za-z0-9]",function(char)
-  if char:match("%d") then return digits[char] or char end
-  if char:match("%u") then return upper[char] or char end
-  return lower[char] or char
+ return (tostring(text):gsub("[A-Za-z]",function(char)
+  return replacements[char:lower()] or char
  end))
 end
 local function SendChatMessage()
@@ -3920,7 +3917,7 @@ Instance.new("UICorner",GhostIcon).CornerRadius=UDim.new(0,4) AddRainbowGlow(Gho
 local GhostUI=Instance.new("ScreenGui")
 GhostUI.Name="BLUE_MODE_HUB_GHOST" GhostUI.ResetOnSpawn=false GhostUI.DisplayOrder=PRIORITY.CONSOLE+2 GhostUI.ZIndexBehavior=Enum.ZIndexBehavior.Sibling BMH_ParentGui(GhostUI)
 local GhostPanel=Instance.new("Frame")
-GhostPanel.Name="GhostControlWindow" GhostPanel.Size=UDim2.new(0,240,0,306) GhostPanel.Position=UDim2.new(0,650,0.5,-110)
+GhostPanel.Name="GhostControlWindow" GhostPanel.Size=UDim2.new(0,240,0,326) GhostPanel.Position=UDim2.new(0,650,0.5,-110)
 GhostPanel.BackgroundColor3=Color3.fromRGB(22,22,30) GhostPanel.Active=true GhostPanel.Visible=false GhostPanel.Parent=GhostUI
 Instance.new("UICorner",GhostPanel).CornerRadius=UDim.new(0,10) AddRainbowGlow(GhostPanel,3)
 local GhostTitle=Instance.new("TextButton") GhostTitle.Name="DragTitle" GhostTitle.Size=UDim2.new(1,-105,0,30) GhostTitle.Position=UDim2.new(0,8,0,5)
@@ -3935,7 +3932,120 @@ local GhostTelekinesisGui=Instance.new("TextButton") GhostTelekinesisGui.Name="O
 local GhostFreeze=Instance.new("TextButton") GhostFreeze.Name="FreezeToggle" GhostFreeze.Size=UDim2.new(1,-24,0,38) GhostFreeze.Position=UDim2.new(0,12,0,112) GhostFreeze.BackgroundColor3=Color3.fromRGB(35,105,175) GhostFreeze.Text="FREEZE: OFF" GhostFreeze.TextColor3=Color3.new(1,1,1) GhostFreeze.TextScaled=true GhostFreeze.Font=Enum.Font.GothamBold GhostFreeze.Parent=GhostPanel Instance.new("UICorner",GhostFreeze).CornerRadius=UDim.new(0,7)
 local GhostGiveShooter=Instance.new("TextButton") GhostGiveShooter.Name="GiveShooterItem" GhostGiveShooter.Size=UDim2.new(1,-24,0,36) GhostGiveShooter.Position=UDim2.new(0,12,0,202) GhostGiveShooter.BackgroundColor3=Color3.fromRGB(190,65,45) GhostGiveShooter.Text="GIVE SHOOTER ITEM" GhostGiveShooter.TextColor3=Color3.new(1,1,1) GhostGiveShooter.TextScaled=true GhostGiveShooter.Font=Enum.Font.GothamBold GhostGiveShooter.Parent=GhostPanel Instance.new("UICorner",GhostGiveShooter).CornerRadius=UDim.new(0,7)
 local GhostGiveShotBlock=Instance.new("TextButton") GhostGiveShotBlock.Name="GiveShotBlock" GhostGiveShotBlock.Size=UDim2.new(1,-24,0,34) GhostGiveShotBlock.Position=UDim2.new(0,12,0,242) GhostGiveShotBlock.BackgroundColor3=Color3.fromRGB(135,55,45) GhostGiveShotBlock.Text="GIVE SHOTBLOCK" GhostGiveShotBlock.TextColor3=Color3.new(1,1,1) GhostGiveShotBlock.TextScaled=true GhostGiveShotBlock.Font=Enum.Font.GothamBold GhostGiveShotBlock.Parent=GhostPanel Instance.new("UICorner",GhostGiveShotBlock).CornerRadius=UDim.new(0,7)
-local function SetGhostActionButtonsVisible(v) GhostToggle.Visible=v GhostWallwalk.Visible=v GhostFreeze.Visible=v GhostTelekinesisGui.Visible=v GhostGiveShooter.Visible=v GhostGiveShotBlock.Visible=v end
+do
+ local giveTP=Instance.new("TextButton")
+ giveTP.Name="GiveTPTool"
+ giveTP.Size=UDim2.new(1,-24,0,34)
+ giveTP.Position=UDim2.new(0,12,0,280)
+ giveTP.BackgroundColor3=Color3.fromRGB(35,125,155)
+ giveTP.Text="GIVE TPTOOL"
+ giveTP.TextColor3=Color3.new(1,1,1)
+ giveTP.TextScaled=true
+ giveTP.Font=Enum.Font.GothamBold
+ giveTP.Parent=GhostPanel
+ Instance.new("UICorner",giveTP).CornerRadius=UDim.new(0,7)
+ giveTP.Activated:Connect(function()
+  local backpack=LocalPlayer:FindFirstChildOfClass("Backpack") or LocalPlayer:WaitForChild("Backpack",5)
+  if not backpack then return end
+  local character=LocalPlayer.Character
+  local old=backpack:FindFirstChild("Teleport") or (character and character:FindFirstChild("Teleport"))
+  if old then old:Destroy() end
+  local tool=Instance.new("Tool")
+  tool.Name="Teleport"
+  tool.ToolTip="Equip, then click/tap a destination to teleport"
+  tool.RequiresHandle=true
+  tool.CanBeDropped=false
+  local handle=Instance.new("Part")
+  handle.Name="Handle"
+  handle.Size=Vector3.new(1,1,1)
+  handle.Color=Color3.new(1,1,1)
+  handle.Material=Enum.Material.SmoothPlastic
+  handle.CanCollide=false
+  handle.Massless=true
+  handle.Parent=tool
+  for _,face in ipairs({Enum.NormalId.Front,Enum.NormalId.Back}) do
+   local decal=Instance.new("Decal")
+   decal.Texture="rbxassetid://16173307891"
+   decal.Face=face
+   decal.Parent=handle
+  end
+  tool.Parent=backpack
+
+  local TweenService=game:GetService("TweenService")
+  local Debris=game:GetService("Debris")
+  local busy=false
+  tool.Activated:Connect(function()
+   if busy then return end
+   local char=LocalPlayer.Character
+   local myRoot=char and char:FindFirstChild("HumanoidRootPart")
+   if not myRoot or not char then return end
+   local mouse=LocalPlayer:GetMouse()
+   if not mouse.Hit then return end
+   local pos=Vector3.new(mouse.Hit.X,mouse.Hit.Y+2.5,mouse.Hit.Z)
+   if myRoot:GetAttribute("BMH_TP_Animating") then return end
+   busy=true
+   myRoot:SetAttribute("BMH_TP_Animating",true)
+   local sphere1,sphere2
+   local ok,err=pcall(function()
+    local sound=Instance.new("Sound")
+    sound.SoundId="rbxassetid://146559329"
+    sound.Volume=0.5
+    sound.Parent=myRoot
+    sound:Play()
+    Debris:AddItem(sound,2)
+    local function makeSphere(position,size,transparency)
+     local sphere=Instance.new("Part")
+     sphere.Name="BMH_TP_Sphere"
+     sphere.Shape=Enum.PartType.Ball
+     sphere.Size=Vector3.new(size,size,size)
+     sphere.Position=position
+     sphere.Material=Enum.Material.Neon
+     sphere.Color=Color3.fromRGB(0,255,255)
+     sphere.Transparency=transparency
+     sphere.Anchored=true
+     sphere.CanCollide=false
+     sphere.CanTouch=false
+     sphere.CastShadow=false
+     sphere.Parent=Workspace
+     local light=Instance.new("PointLight")
+     light.Color=sphere.Color
+     light.Brightness=4
+     light.Range=10
+     light.Parent=sphere
+     return sphere
+    end
+    sphere1=makeSphere(myRoot.Position,0.3,0.3)
+    local grow=TweenService:Create(sphere1,TweenInfo.new(0.5),{Size=Vector3.new(8,8,8),Transparency=0.2})
+    grow:Play()
+    grow.Completed:Wait()
+    if not myRoot.Parent or not char.Parent then return end
+    for _,part in ipairs(char:GetDescendants()) do
+     if part:IsA("BasePart") then part.LocalTransparencyModifier=1 end
+    end
+    local currentFacing=myRoot.CFrame.Rotation
+     myRoot.CFrame=CFrame.new(pos)*currentFacing
+    sphere1:Destroy()
+    sphere1=nil
+    sphere2=makeSphere(pos,8,0.2)
+    local shrink=TweenService:Create(sphere2,TweenInfo.new(0.5),{Size=Vector3.new(0.3,0.3,0.3),Transparency=1})
+    shrink:Play()
+    shrink.Completed:Wait()
+   end)
+   if char and char.Parent then
+    for _,part in ipairs(char:GetDescendants()) do
+     if part:IsA("BasePart") then part.LocalTransparencyModifier=0 end
+    end
+   end
+   if sphere1 then sphere1:Destroy() end
+   if sphere2 then sphere2:Destroy() end
+   if not ok then warn("[BLUE MODE TP ANIMATION]",err) end
+   if myRoot and myRoot.Parent then myRoot:SetAttribute("BMH_TP_Animating",false) end
+   busy=false
+  end)
+  TelekinesisNotice("Teleport tool added. Equip it, then click/tap a destination.")
+ end)
+end
+local function SetGhostActionButtonsVisible(v) GhostToggle.Visible=v GhostWallwalk.Visible=v GhostFreeze.Visible=v GhostTelekinesisGui.Visible=v GhostGiveShooter.Visible=v GhostGiveShotBlock.Visible=v local b=GhostPanel:FindFirstChild("GiveTPTool") if b then b.Visible=v end end
 local function GhostTurnVisible()
  if GhostInvisibilityModule then pcall(function() GhostInvisibilityModule.TurnVisible() end) end
  GhostIsInvisible=false GhostToggle.Text="Turn Invisible" GhostToggle.BackgroundColor3=Color3.fromRGB(213,23,30)
@@ -5937,7 +6047,7 @@ GhostFreeze.MouseButton1Click:Connect(function()
 end)
 GhostIcon.MouseButton1Click:Connect(function() GhostPanel.Visible=not GhostPanel.Visible GhostPanelOpen=GhostPanel.Visible end)
 GhostCloseBtn.MouseButton1Click:Connect(function() GhostPanel.Visible=false GhostPanelOpen=false end)
-GhostMinBtn.MouseButton1Click:Connect(function() GhostMinimized=not GhostMinimized SetGhostActionButtonsVisible(not GhostMinimized) GhostPanel.Size=GhostMinimized and UDim2.new(0,240,0,38) or UDim2.new(0,240,0,264) end)
+GhostMinBtn.MouseButton1Click:Connect(function() GhostMinimized=not GhostMinimized SetGhostActionButtonsVisible(not GhostMinimized) GhostPanel.Size=GhostMinimized and UDim2.new(0,240,0,38) or UDim2.new(0,240,0,326) end)
 GhostLockBtn.MouseButton1Click:Connect(function() GhostLocked=not GhostLocked GhostLockBtn.Text=GhostLocked and "🔒" or "🔓" GhostTitle.Active=not GhostLocked end)
 local GhostDragging=false local GhostDragInput=nil local GhostDragStart=nil local GhostStartPos=nil
 GhostTitle.InputBegan:Connect(function(input)
@@ -6091,7 +6201,9 @@ task.spawn(function()
         end
         task.wait(2)
     end
-end) TPToolBtn.MouseButton1Click:Connect(function()TPTool_Enabled=not TPTool_Enabled if TPTool_Enabled then TPToolBtn.Text="TP: ON"TPToolBtn.BackgroundColor3=Color3.fromRGB(25,120,25)else TPToolBtn.Text="TP: OFF"TPToolBtn.BackgroundColor3=Color3.fromRGB(40,40,40)end end)UserInputService.InputBegan:Connect(function(input,gameProcessed)if not TPTool_Enabled or gameProcessed then return end if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then local myRoot=LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")if not myRoot then return end local Mouse=LocalPlayer:GetMouse()if Mouse.Target and Mouse.Target:IsDescendantOf(GuiContainer)then return end if Mouse.Hit then local pos=Vector3.new(Mouse.Hit.X,Mouse.Hit.Y+2.5,Mouse.Hit.Z)myRoot.CFrame=CFrame.new(pos)end end end)local SliderActiveMain=false VolBGMain.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then SliderActiveMain=true end end)UserInputService.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then SliderActiveMain=false end end)UserInputService.InputChanged:Connect(function(i)if SliderActiveMain and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then local rel=math.clamp((i.Position.X-VolBGMain.AbsolutePosition.X)/VolBGMain.AbsoluteSize.X,0,1)UpdateVolume(math.floor(rel*VOLUME_MAX))end end)local DragState={Active=false,StartX=0,StartY=0,PosX=0,PosY=0}DragHandle.InputBegan:Connect(function(Input)GuiFocused=true if Buttons_Locked then return end if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then DragState.Active=true DragState.StartX=Input.Position.X DragState.StartY=Input.Position.Y DragState.PosX=MainFrame.Position.X.Offset DragState.PosY=MainFrame.Position.Y.Offset end end)UserInputService.InputEnded:Connect(function(Input)if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then DragState.Active=false task.delay(0.2,function()GuiFocused=false end)end end)UserInputService.InputChanged:Connect(function(Input)if DragState.Active and not Buttons_Locked then MainFrame.Position=UDim2.new(0,DragState.PosX+(Input.Position.X-DragState.StartX),0,DragState.PosY+(Input.Position.Y-DragState.StartY))end end)LockBtn.MouseButton1Click:Connect(function()Buttons_Locked=not Buttons_Locked LockBtn.Text=Buttons_Locked and"🔒 LOCKED"or"🔓 UNLOCK"LockBtn.BackgroundColor3=Buttons_Locked and Color3.fromRGB(180,40,40)or Color3.fromRGB(50,50,50)end)MinBtn.MouseButton1Click:Connect(function()IsMinimized=not IsMinimized GhostIcon.Visible=not IsMinimized if IsMinimized then MainFrame.Size=MINI_SIZE ESPBtn.Visible=false TPToolBtn.Visible=false YouTubeBtn.Visible=false MoveBtn.Visible=false CustomRedBtn.Visible=false MusicBtn.Visible=false LockBtn.Visible=false ConsoleBtn.Visible=false ExitBtn.Visible=false AntiFlingBtn.Visible=false TPGunMM2Btn.Visible=false TPTOMurdMM2Btn.Visible=false TPTOSheriffMM2Btn.Visible=false VolLabelMain.Visible=false VolNumTextMain.Visible=false VolBGMain.Visible=false StatsBG.Visible=false DragHandle.Text="BLUE MODE"MinBtn.Text="➕"else MainFrame.Size=FULL_SIZE ESPBtn.Visible=true TPToolBtn.Visible=true YouTubeBtn.Visible=true MoveBtn.Visible=true CustomRedBtn.Visible=true MusicBtn.Visible=true LockBtn.Visible=true ConsoleBtn.Visible=true ExitBtn.Visible=true AntiFlingBtn.Visible=true TPGunMM2Btn.Visible=true TPTOMurdMM2Btn.Visible=true TPTOSheriffMM2Btn.Visible=true VolLabelMain.Visible=true VolNumTextMain.Visible=true VolBGMain.Visible=true StatsBG.Visible=true DragHandle.Text="🔵 BLUE MODE HUB | DRAG ME"MinBtn.Text="➖"end end)ESPBtn.MouseButton1Click:Connect(function()ESP_Enabled=not ESP_Enabled getgenv().BlueMode_ESP_Enabled=ESP_Enabled ESPBtn.Text=ESP_Enabled and"ESP: ON"or"ESP: OFF"ESPBtn.BackgroundColor3=ESP_Enabled and Color3.fromRGB(25,120,25)or Color3.fromRGB(40,40,40)ClearAllESP()end)YouTubeBtn.MouseButton1Click:Connect(function()if setclipboard then setclipboard(YOUTUBE_LINK)end YouTubeBtn.Text="✅ COPIED!"task.wait(1.5)YouTubeBtn.Text="Blue Mode Hub"end)MoveBtn.MouseButton1Click:Connect(ToggleMovementMenu)MusicBtn.MouseButton1Click:Connect(ToggleBoomboxMenu)ConsoleBtn.MouseButton1Click:Connect(ToggleConsole)ExitBtn.MouseButton1Click:Connect(function()ShowExitConfirm(function()ESP_Enabled=false getgenv().BlueMode_ESP_Enabled=false getgenv().BlueMode_ESP_Unloading=true TPTool_Enabled=false pcall(BMH_ClearPatchVisuals) pcall(ClearAllESP) pcall(StopSound) pcall(function() if MasterSoundGroup then MasterSoundGroup:Stop() MasterSoundGroup:Destroy() end end) pcall(function() for _,obj in ipairs(workspace:GetDescendants()) do if obj:IsA("Highlight") and (obj.Name=="BMH_MM2_RoleFill" or obj.Name=="BMH_MM2_NPCFill" or obj.Name=="BMH_MM2_GunFill" or obj.Name=="BLUE_Outline") then obj:Destroy() end if obj:IsA("BillboardGui") and (obj.Name=="FriendRainbowDot" or obj.Name=="BlueOwnerDot" or obj.Name=="GreenMemberDot" or obj.Name=="RedMemberDot" or obj.Name=="PurpleMemberDot") then obj:Destroy() end end end) pcall(function() for ui in pairs(BMH_GuiRegistry) do if ui and ui.Parent then ui:Destroy() end BMH_GuiRegistry[ui]=nil end end) if CurrentBoomboxUI then pcall(function() CurrentBoomboxUI:Destroy() end) end if CurrentConsoleUI then pcall(function() CurrentConsoleUI:Destroy() end) end if GhostUI then pcall(function() GhostUI:Destroy() end) end if CurrentMovementUI then pcall(function() CurrentMovementUI:Destroy() end) end if CurrentPlayerListUI then pcall(function() CurrentPlayerListUI:Destroy() end) CurrentPlayerListUI=nil end pcall(function() MainUI:Destroy() end) pcall(function() GuiContainer:Destroy() end) getgenv().BlueMode_Loaded=nil end)end)SetupDeathCheck()Players.PlayerRemoving:Connect(ClearAllESP)task.spawn(function()while task.wait(1)do if FPSLabel then FPSLabel.Text="FPS: "..FPSCounter end FPSCounter=0 end end)RunService.RenderStepped:Connect(function()FPSCounter+=1 end)local _BMH_LastStatsUpdate=0 local _BMH_LastESPUpdate=0 RunService.Heartbeat:Connect(function(Delta)Hue=(Hue+Delta*0.5)%1 BlueAnimTime=(BlueAnimTime+Delta*0.8)%1 GreenAnimTime=(GreenAnimTime+Delta*0.8)%1 RedAnimTime=(RedAnimTime+Delta*0.8)%1 PurpleAnimTime=(PurpleAnimTime+Delta*0.8)%1 local Rainbow=Color3.fromHSV(Hue,1,1)local DarkBlue=Color3.fromRGB(0,30,120)local LightBlue=Color3.fromRGB(80,190,255)local BlueOwnerColor=DarkBlue:Lerp(LightBlue,math.abs(math.sin(BlueAnimTime*math.pi)))local DarkGreen=Color3.fromRGB(0,100,30)local LightGreen=Color3.fromRGB(80,255,120)local GreenMemberColor=DarkGreen:Lerp(LightGreen,math.abs(math.sin(GreenAnimTime*math.pi)))local DarkRed=Color3.fromRGB(120,20,20)local LightRed=Color3.fromRGB(255,80,80)local RedMemberColor=DarkRed:Lerp(LightRed,math.abs(math.sin(RedAnimTime*math.pi)))local DarkPurple=Color3.fromRGB(80,0,120)local LightPurple=Color3.fromRGB(180,80,255)local PurpleMemberColor=DarkPurple:Lerp(LightPurple,math.abs(math.sin(PurpleAnimTime*math.pi)))for _,e in ipairs(GuiElements)do e.Color=Rainbow end if VolFillMain then VolFillMain.BackgroundColor3=Rainbow end if VolFillMenu then VolFillMenu.BackgroundColor3=Rainbow end local _bmhNow=os.clock() if _bmhNow-_BMH_LastStatsUpdate>=1 then _BMH_LastStatsUpdate=_bmhNow if PingLabel then PingLabel.Text="PING: "..GetClientPing().."ms"end if ServerPingLabel then ServerPingLabel.Text="SP: "..GetServerPing().."ms"end end if not ESP_Enabled then return end if _bmhNow-_BMH_LastESPUpdate<0.2 then return end _BMH_LastESPUpdate=_bmhNow for _,P in ipairs(Players:GetPlayers())do if P==LocalPlayer then continue end local Char=P.Character if not Char then continue end local Hum=Char:FindFirstChild("Humanoid")if not Hum or Hum.Health<=0 then pcall(function()if Char:FindFirstChild("BLUE_Outline")then Char.BLUE_Outline:Destroy()end if Char:FindFirstChild("FriendRainbowDot")then Char.FriendRainbowDot:Destroy()end if Char:FindFirstChild("BlueOwnerDot")then Char.BlueOwnerDot:Destroy()end if Char:FindFirstChild("GreenMemberDot")then Char.GreenMemberDot:Destroy()end if Char:FindFirstChild("RedMemberDot")then Char.RedMemberDot:Destroy()end if Char:FindFirstChild("PurpleMemberDot")then Char.PurpleMemberDot:Destroy()end if Char.Head then for _,v in ipairs(Char.Head:GetChildren())do if v.Name=="FriendRainbowDot"or v.Name=="BlueOwnerDot"or v.Name=="GreenMemberDot"or v.Name=="RedMemberDot"or v.Name=="PurpleMemberDot"then v:Destroy()end end end end)continue end local Outline=Char:FindFirstChild("BLUE_Outline")local RoleFill=Char:FindFirstChild("BMH_MM2_RoleFill")if RoleFill then if Outline then Outline:Destroy()end else if not Outline then Outline=Instance.new("Highlight")Outline.Name="BLUE_Outline"Outline.FillTransparency=0.6 Outline.OutlineTransparency=0 Outline.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop Outline.Adornee=Char Outline.Parent=Char end Outline.FillColor=Rainbow Outline.OutlineColor=Rainbow end local IsFriend=IsPlayerFriend(P)local IsOwner=(P.UserId==OWNER_USERID or P.UserId==5698490031)local IsBmaivs=(P.UserId==BMAIVS_USERID)local IsValentina=(P.UserId==VALENTINA_USERID)local IsFiona=(P.UserId==FIONA_USERID)local FriendDot=Char:FindFirstChild("FriendRainbowDot")local OwnerDot=Char:FindFirstChild("BlueOwnerDot")local GreenDot=Char:FindFirstChild("GreenMemberDot")local RedDot=Char:FindFirstChild("RedMemberDot")local PurpleDot=Char:FindFirstChild("PurpleMemberDot")if Char.Head then for _,v in ipairs(Char.Head:GetChildren())do if v.Name=="FriendRainbowDot"then FriendDot=v end if v.Name=="BlueOwnerDot"then OwnerDot=v end if v.Name=="GreenMemberDot"then GreenDot=v end if v.Name=="RedMemberDot"then RedDot=v end if v.Name=="PurpleMemberDot"then PurpleDot=v end end end if IsOwner then if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not OwnerDot then OwnerDot=Instance.new("BillboardGui")OwnerDot.Name="BlueOwnerDot"OwnerDot.Size=UDim2.new(0,15,0,15)OwnerDot.StudsOffset=Vector3.new(-1.5,3,0)OwnerDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=BlueOwnerColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=OwnerDot OwnerDot.Parent=Char.Head else OwnerDot.Frame.BackgroundColor3=BlueOwnerColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsBmaivs then if OwnerDot then OwnerDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not GreenDot then GreenDot=Instance.new("BillboardGui")GreenDot.Name="GreenMemberDot"GreenDot.Size=UDim2.new(0,15,0,15)GreenDot.StudsOffset=Vector3.new(-1.5,3,0)GreenDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=GreenMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=GreenDot GreenDot.Parent=Char.Head else GreenDot.Frame.BackgroundColor3=GreenMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsValentina then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not RedDot then RedDot=Instance.new("BillboardGui")RedDot.Name="RedMemberDot"RedDot.Size=UDim2.new(0,15,0,15)RedDot.StudsOffset=Vector3.new(-1.5,3,0)RedDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=RedMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=RedDot RedDot.Parent=Char.Head else RedDot.Frame.BackgroundColor3=RedMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsFiona then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if not PurpleDot then PurpleDot=Instance.new("BillboardGui")PurpleDot.Name="PurpleMemberDot"PurpleDot.Size=UDim2.new(0,15,0,15)PurpleDot.StudsOffset=Vector3.new(-1.5,3,0)PurpleDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=PurpleMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=PurpleDot PurpleDot.Parent=Char.Head else PurpleDot.Frame.BackgroundColor3=PurpleMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsFriend then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end end end end)end
+end) TPToolBtn.MouseButton1Click:Connect(function()TPTool_Enabled=not TPTool_Enabled if TPTool_Enabled then TPToolBtn.Text="TP: ON"TPToolBtn.BackgroundColor3=Color3.fromRGB(25,120,25)else TPToolBtn.Text="TP: OFF"TPToolBtn.BackgroundColor3=Color3.fromRGB(40,40,40)end end)UserInputService.InputBegan:Connect(function(input,gameProcessed)if not TPTool_Enabled or gameProcessed then return end if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then local myRoot=LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")if not myRoot then return end local Mouse=LocalPlayer:GetMouse()if Mouse.Target and Mouse.Target:IsDescendantOf(GuiContainer)then return end if Mouse.Hit then local pos=Vector3.new(Mouse.Hit.X,Mouse.Hit.Y+2.5,Mouse.Hit.Z)task.spawn(function()if myRoot:GetAttribute("BMH_TP_Animating")then return end myRoot:SetAttribute("BMH_TP_Animating",true)local sphere1,sphere2 local char=LocalPlayer.Character local ok,err=pcall(function()local sound=Instance.new("Sound")sound.SoundId="rbxassetid://146559329"sound.Volume=0.5 sound.Parent=myRoot sound:Play()game:GetService("Debris"):AddItem(sound,2)local function makeSphere(position,size,transparency)local sphere=Instance.new("Part")sphere.Name="BMH_TP_Sphere"sphere.Shape=Enum.PartType.Ball sphere.Size=Vector3.new(size,size,size)sphere.Position=position sphere.Material=Enum.Material.Neon sphere.Color=Color3.fromRGB(0,255,255)sphere.Transparency=transparency sphere.Anchored=true sphere.CanCollide=false sphere.CanTouch=false sphere.CastShadow=false sphere.Parent=Workspace local light=Instance.new("PointLight")light.Color=sphere.Color light.Brightness=4 light.Range=10 light.Parent=sphere return sphere end sphere1=makeSphere(myRoot.Position,0.3,0.3)local grow=game:GetService("TweenService"):Create(sphere1,TweenInfo.new(0.5),{Size=Vector3.new(8,8,8),Transparency=0.2})grow:Play()grow.Completed:Wait()if not myRoot.Parent or not char or not char.Parent then return end for _,part in ipairs(char:GetDescendants())do if part:IsA("BasePart")then part.LocalTransparencyModifier=1 end end local currentFacing=myRoot.CFrame.Rotation
+            myRoot.CFrame=CFrame.new(pos)*currentFacing
+sphere1:Destroy()sphere1=nil sphere2=makeSphere(pos,8,0.2)local shrink=game:GetService("TweenService"):Create(sphere2,TweenInfo.new(0.5),{Size=Vector3.new(0.3,0.3,0.3),Transparency=1})shrink:Play()shrink.Completed:Wait()end)if char and char.Parent then for _,part in ipairs(char:GetDescendants())do if part:IsA("BasePart")then part.LocalTransparencyModifier=0 end end end if sphere1 then sphere1:Destroy()end if sphere2 then sphere2:Destroy()end if not ok then warn("[BLUE MODE TP ANIMATION]",err)end if myRoot and myRoot.Parent then myRoot:SetAttribute("BMH_TP_Animating",false)end end)end end end)local SliderActiveMain=false VolBGMain.InputBegan:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then SliderActiveMain=true end end)UserInputService.InputEnded:Connect(function(i)if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then SliderActiveMain=false end end)UserInputService.InputChanged:Connect(function(i)if SliderActiveMain and(i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch)then local rel=math.clamp((i.Position.X-VolBGMain.AbsolutePosition.X)/VolBGMain.AbsoluteSize.X,0,1)UpdateVolume(math.floor(rel*VOLUME_MAX))end end)local DragState={Active=false,StartX=0,StartY=0,PosX=0,PosY=0}DragHandle.InputBegan:Connect(function(Input)GuiFocused=true if Buttons_Locked then return end if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then DragState.Active=true DragState.StartX=Input.Position.X DragState.StartY=Input.Position.Y DragState.PosX=MainFrame.Position.X.Offset DragState.PosY=MainFrame.Position.Y.Offset end end)UserInputService.InputEnded:Connect(function(Input)if Input.UserInputType==Enum.UserInputType.MouseButton1 or Input.UserInputType==Enum.UserInputType.Touch then DragState.Active=false task.delay(0.2,function()GuiFocused=false end)end end)UserInputService.InputChanged:Connect(function(Input)if DragState.Active and not Buttons_Locked then MainFrame.Position=UDim2.new(0,DragState.PosX+(Input.Position.X-DragState.StartX),0,DragState.PosY+(Input.Position.Y-DragState.StartY))end end)LockBtn.MouseButton1Click:Connect(function()Buttons_Locked=not Buttons_Locked LockBtn.Text=Buttons_Locked and"🔒 LOCKED"or"🔓 UNLOCK"LockBtn.BackgroundColor3=Buttons_Locked and Color3.fromRGB(180,40,40)or Color3.fromRGB(50,50,50)end)MinBtn.MouseButton1Click:Connect(function()IsMinimized=not IsMinimized GhostIcon.Visible=not IsMinimized if IsMinimized then MainFrame.Size=MINI_SIZE ESPBtn.Visible=false TPToolBtn.Visible=false YouTubeBtn.Visible=false MoveBtn.Visible=false CustomRedBtn.Visible=false MusicBtn.Visible=false LockBtn.Visible=false ConsoleBtn.Visible=false ExitBtn.Visible=false AntiFlingBtn.Visible=false TPGunMM2Btn.Visible=false TPTOMurdMM2Btn.Visible=false TPTOSheriffMM2Btn.Visible=false VolLabelMain.Visible=false VolNumTextMain.Visible=false VolBGMain.Visible=false StatsBG.Visible=false DragHandle.Text="BLUE MODE"MinBtn.Text="➕"else MainFrame.Size=FULL_SIZE ESPBtn.Visible=true TPToolBtn.Visible=true YouTubeBtn.Visible=true MoveBtn.Visible=true CustomRedBtn.Visible=true MusicBtn.Visible=true LockBtn.Visible=true ConsoleBtn.Visible=true ExitBtn.Visible=true AntiFlingBtn.Visible=true TPGunMM2Btn.Visible=true TPTOMurdMM2Btn.Visible=true TPTOSheriffMM2Btn.Visible=true VolLabelMain.Visible=true VolNumTextMain.Visible=true VolBGMain.Visible=true StatsBG.Visible=true DragHandle.Text="🔵 BLUE MODE HUB | DRAG ME"MinBtn.Text="➖"end end)ESPBtn.MouseButton1Click:Connect(function()ESP_Enabled=not ESP_Enabled getgenv().BlueMode_ESP_Enabled=ESP_Enabled ESPBtn.Text=ESP_Enabled and"ESP: ON"or"ESP: OFF"ESPBtn.BackgroundColor3=ESP_Enabled and Color3.fromRGB(25,120,25)or Color3.fromRGB(40,40,40)ClearAllESP()end)YouTubeBtn.MouseButton1Click:Connect(function()if setclipboard then setclipboard(YOUTUBE_LINK)end YouTubeBtn.Text="✅ COPIED!"task.wait(1.5)YouTubeBtn.Text="Blue Mode Hub"end)MoveBtn.MouseButton1Click:Connect(ToggleMovementMenu)MusicBtn.MouseButton1Click:Connect(ToggleBoomboxMenu)ConsoleBtn.MouseButton1Click:Connect(ToggleConsole)ExitBtn.MouseButton1Click:Connect(function()ShowExitConfirm(function()ESP_Enabled=false getgenv().BlueMode_ESP_Enabled=false getgenv().BlueMode_ESP_Unloading=true TPTool_Enabled=false pcall(BMH_ClearPatchVisuals) pcall(ClearAllESP) pcall(StopSound) pcall(function() if MasterSoundGroup then MasterSoundGroup:Stop() MasterSoundGroup:Destroy() end end) pcall(function() for _,obj in ipairs(workspace:GetDescendants()) do if obj:IsA("Highlight") and (obj.Name=="BMH_MM2_RoleFill" or obj.Name=="BMH_MM2_NPCFill" or obj.Name=="BMH_MM2_GunFill" or obj.Name=="BLUE_Outline") then obj:Destroy() end if obj:IsA("BillboardGui") and (obj.Name=="FriendRainbowDot" or obj.Name=="BlueOwnerDot" or obj.Name=="GreenMemberDot" or obj.Name=="RedMemberDot" or obj.Name=="PurpleMemberDot") then obj:Destroy() end end end) pcall(function() for ui in pairs(BMH_GuiRegistry) do if ui and ui.Parent then ui:Destroy() end BMH_GuiRegistry[ui]=nil end end) if CurrentBoomboxUI then pcall(function() CurrentBoomboxUI:Destroy() end) end if CurrentConsoleUI then pcall(function() CurrentConsoleUI:Destroy() end) end if GhostUI then pcall(function() GhostUI:Destroy() end) end if CurrentMovementUI then pcall(function() CurrentMovementUI:Destroy() end) end if CurrentPlayerListUI then pcall(function() CurrentPlayerListUI:Destroy() end) CurrentPlayerListUI=nil end pcall(function() MainUI:Destroy() end) pcall(function() GuiContainer:Destroy() end) getgenv().BlueMode_Loaded=nil end)end)SetupDeathCheck()Players.PlayerRemoving:Connect(ClearAllESP)task.spawn(function()while task.wait(1)do if FPSLabel then FPSLabel.Text="FPS: "..FPSCounter end FPSCounter=0 end end)RunService.RenderStepped:Connect(function()FPSCounter+=1 end)local _BMH_LastStatsUpdate=0 local _BMH_LastESPUpdate=0 RunService.Heartbeat:Connect(function(Delta)Hue=(Hue+Delta*0.5)%1 BlueAnimTime=(BlueAnimTime+Delta*0.8)%1 GreenAnimTime=(GreenAnimTime+Delta*0.8)%1 RedAnimTime=(RedAnimTime+Delta*0.8)%1 PurpleAnimTime=(PurpleAnimTime+Delta*0.8)%1 local Rainbow=Color3.fromHSV(Hue,1,1)local DarkBlue=Color3.fromRGB(0,30,120)local LightBlue=Color3.fromRGB(80,190,255)local BlueOwnerColor=DarkBlue:Lerp(LightBlue,math.abs(math.sin(BlueAnimTime*math.pi)))local DarkGreen=Color3.fromRGB(0,100,30)local LightGreen=Color3.fromRGB(80,255,120)local GreenMemberColor=DarkGreen:Lerp(LightGreen,math.abs(math.sin(GreenAnimTime*math.pi)))local DarkRed=Color3.fromRGB(120,20,20)local LightRed=Color3.fromRGB(255,80,80)local RedMemberColor=DarkRed:Lerp(LightRed,math.abs(math.sin(RedAnimTime*math.pi)))local DarkPurple=Color3.fromRGB(80,0,120)local LightPurple=Color3.fromRGB(180,80,255)local PurpleMemberColor=DarkPurple:Lerp(LightPurple,math.abs(math.sin(PurpleAnimTime*math.pi)))for _,e in ipairs(GuiElements)do e.Color=Rainbow end if VolFillMain then VolFillMain.BackgroundColor3=Rainbow end if VolFillMenu then VolFillMenu.BackgroundColor3=Rainbow end local _bmhNow=os.clock() if _bmhNow-_BMH_LastStatsUpdate>=1 then _BMH_LastStatsUpdate=_bmhNow if PingLabel then PingLabel.Text="PING: "..GetClientPing().."ms"end if ServerPingLabel then ServerPingLabel.Text="SP: "..GetServerPing().."ms"end end if not ESP_Enabled then return end if _bmhNow-_BMH_LastESPUpdate<0.2 then return end _BMH_LastESPUpdate=_bmhNow for _,P in ipairs(Players:GetPlayers())do if P==LocalPlayer then continue end local Char=P.Character if not Char then continue end local Hum=Char:FindFirstChild("Humanoid")if not Hum or Hum.Health<=0 then pcall(function()if Char:FindFirstChild("BLUE_Outline")then Char.BLUE_Outline:Destroy()end if Char:FindFirstChild("FriendRainbowDot")then Char.FriendRainbowDot:Destroy()end if Char:FindFirstChild("BlueOwnerDot")then Char.BlueOwnerDot:Destroy()end if Char:FindFirstChild("GreenMemberDot")then Char.GreenMemberDot:Destroy()end if Char:FindFirstChild("RedMemberDot")then Char.RedMemberDot:Destroy()end if Char:FindFirstChild("PurpleMemberDot")then Char.PurpleMemberDot:Destroy()end if Char.Head then for _,v in ipairs(Char.Head:GetChildren())do if v.Name=="FriendRainbowDot"or v.Name=="BlueOwnerDot"or v.Name=="GreenMemberDot"or v.Name=="RedMemberDot"or v.Name=="PurpleMemberDot"then v:Destroy()end end end end)continue end local Outline=Char:FindFirstChild("BLUE_Outline")local RoleFill=Char:FindFirstChild("BMH_MM2_RoleFill")if RoleFill then if Outline then Outline:Destroy()end else if not Outline then Outline=Instance.new("Highlight")Outline.Name="BLUE_Outline"Outline.FillTransparency=0.6 Outline.OutlineTransparency=0 Outline.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop Outline.Adornee=Char Outline.Parent=Char end Outline.FillColor=Rainbow Outline.OutlineColor=Rainbow end local IsFriend=IsPlayerFriend(P)local IsOwner=(P.UserId==OWNER_USERID or P.UserId==5698490031)local IsBmaivs=(P.UserId==BMAIVS_USERID)local IsValentina=(P.UserId==VALENTINA_USERID)local IsFiona=(P.UserId==FIONA_USERID)local FriendDot=Char:FindFirstChild("FriendRainbowDot")local OwnerDot=Char:FindFirstChild("BlueOwnerDot")local GreenDot=Char:FindFirstChild("GreenMemberDot")local RedDot=Char:FindFirstChild("RedMemberDot")local PurpleDot=Char:FindFirstChild("PurpleMemberDot")if Char.Head then for _,v in ipairs(Char.Head:GetChildren())do if v.Name=="FriendRainbowDot"then FriendDot=v end if v.Name=="BlueOwnerDot"then OwnerDot=v end if v.Name=="GreenMemberDot"then GreenDot=v end if v.Name=="RedMemberDot"then RedDot=v end if v.Name=="PurpleMemberDot"then PurpleDot=v end end end if IsOwner then if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not OwnerDot then OwnerDot=Instance.new("BillboardGui")OwnerDot.Name="BlueOwnerDot"OwnerDot.Size=UDim2.new(0,15,0,15)OwnerDot.StudsOffset=Vector3.new(-1.5,3,0)OwnerDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=BlueOwnerColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=OwnerDot OwnerDot.Parent=Char.Head else OwnerDot.Frame.BackgroundColor3=BlueOwnerColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsBmaivs then if OwnerDot then OwnerDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not GreenDot then GreenDot=Instance.new("BillboardGui")GreenDot.Name="GreenMemberDot"GreenDot.Size=UDim2.new(0,15,0,15)GreenDot.StudsOffset=Vector3.new(-1.5,3,0)GreenDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=GreenMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=GreenDot GreenDot.Parent=Char.Head else GreenDot.Frame.BackgroundColor3=GreenMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsValentina then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not RedDot then RedDot=Instance.new("BillboardGui")RedDot.Name="RedMemberDot"RedDot.Size=UDim2.new(0,15,0,15)RedDot.StudsOffset=Vector3.new(-1.5,3,0)RedDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=RedMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=RedDot RedDot.Parent=Char.Head else RedDot.Frame.BackgroundColor3=RedMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsFiona then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if not PurpleDot then PurpleDot=Instance.new("BillboardGui")PurpleDot.Name="PurpleMemberDot"PurpleDot.Size=UDim2.new(0,15,0,15)PurpleDot.StudsOffset=Vector3.new(-1.5,3,0)PurpleDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=PurpleMemberColor Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=PurpleDot PurpleDot.Parent=Char.Head else PurpleDot.Frame.BackgroundColor3=PurpleMemberColor end if IsFriend then if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end end elseif IsFriend then if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end if not FriendDot then FriendDot=Instance.new("BillboardGui")FriendDot.Name="FriendRainbowDot"FriendDot.Size=UDim2.new(0,15,0,15)FriendDot.StudsOffset=Vector3.new(1.5,3,0)FriendDot.AlwaysOnTop=true local Fr=Instance.new("Frame")Fr.Size=UDim2.new(1,0,1,0)Fr.BackgroundColor3=Rainbow Instance.new("UICorner",Fr).CornerRadius=UDim.new(1,0)Fr.Parent=FriendDot FriendDot.Parent=Char.Head else FriendDot.Frame.BackgroundColor3=Rainbow end else if FriendDot then FriendDot:Destroy()end if OwnerDot then OwnerDot:Destroy()end if GreenDot then GreenDot:Destroy()end if RedDot then RedDot:Destroy()end if PurpleDot then PurpleDot:Destroy()end end end end)end
 
 -- Event-driven ESP refresh for players who join or respawn after startup.
 -- The normal Heartbeat updater performs the actual drawing; resetting its
@@ -6235,6 +6347,229 @@ local function BMH_RoundActive()
     end
     return false
 end
+-- BLUE MODE HUB: Games panel (MM2 tools)
+-- The Movement window is created on demand inside ToggleMovementMenu, so its
+-- local Frame is not available at this script scope. Attach Games beside the
+-- actual Blue Mode AI button when that window exists.
+do
+    local gamesButton
+    task.spawn(function()
+        local aiButton
+        -- Movement menu is created only when the user opens it. Keep waiting
+        -- until its AI button exists instead of giving up after 30 seconds.
+        repeat
+            aiButton = GuiContainer:FindFirstChild("BlueModeAIButton", true)
+            if not (aiButton and aiButton:IsA("GuiButton") and aiButton.Parent) then
+                aiButton = nil
+                task.wait(0.25)
+            end
+        until aiButton and aiButton.Parent
+        local menuFrame = aiButton.Parent
+        local existing = menuFrame:FindFirstChild("BlueModeGamesButton")
+        if existing then existing:Destroy() end
+        gamesButton = Instance.new("TextButton")
+        gamesButton.Name = "BlueModeGamesButton"
+        gamesButton.Size = aiButton.Size
+        gamesButton.Position = UDim2.new(aiButton.Position.X.Scale, aiButton.Position.X.Offset,
+            aiButton.Position.Y.Scale, aiButton.Position.Y.Offset + aiButton.Size.Y.Offset + 8)
+        gamesButton.BackgroundColor3 = Color3.fromRGB(25, 105, 155)
+        gamesButton.Text = "🎮 GAMES"
+        gamesButton.TextColor3 = Color3.new(1, 1, 1)
+        gamesButton.Font = Enum.Font.GothamBold
+        gamesButton.TextSize = 15
+        gamesButton.Parent = menuFrame
+        gamesButton.ZIndex = aiButton.ZIndex + 1
+        Instance.new("UICorner", gamesButton).CornerRadius = UDim.new(0, 8)
+        AddRainbowGlow(gamesButton, 2)
+
+    local gamesWindow
+    local function findRolePlayer(roleName)
+        for _, target in ipairs(Players:GetPlayers()) do
+            if target ~= LocalPlayer and BMH_RawRole(target) == roleName then
+                local character = target.Character
+                local root = character and character:FindFirstChild("HumanoidRootPart")
+                local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+                if root and humanoid and humanoid.Health > 0 then return target end
+            end
+        end
+        return nil
+    end
+    local function teleportTo(target)
+        local character = LocalPlayer.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        local targetCharacter = target and target.Character
+        local targetRoot = targetCharacter and targetCharacter:FindFirstChild("HumanoidRootPart")
+        if not root or not targetRoot then return false end
+        root.CFrame = targetRoot.CFrame * CFrame.new(0, 0, 4)
+        return true
+    end
+    local function sayRole(roleName)
+        local target = findRolePlayer(roleName)
+        if not target then return false, "No current " .. roleName .. " detected." end
+        local shownName = target.DisplayName .. "/" .. target.Name
+        local roleLabel = roleName == "sheriff" and "SHERIFF" or "MURDERER"
+        local message = "* (BLUE MODE HUB_" .. roleLabel .. ": (" .. shownName .. ") " .. roleLabel .. ")"
+        local sent = false
+        local textService = game:GetService("TextChatService")
+        local channels = textService:FindFirstChild("TextChannels")
+        local channel = channels and (channels:FindFirstChild("RBXGeneral") or channels:GetChildren()[1])
+        if channel then
+            local ok = pcall(function() channel:SendAsync(message) end)
+            sent = ok
+        end
+        if not sent then
+            local legacy = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents")
+            local say = legacy and legacy:FindFirstChild("SayMessageRequest")
+            if say then sent = pcall(function() say:FireServer(message, "All") end) end
+        end
+        return sent, sent and (roleLabel .. " announcement sent.") or "Chat sending is unavailable."
+    end
+    local function findDroppedGun()
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            local n = obj.Name:lower()
+            if n == "gun" or n == "gundrop" or n == "droppedgun" or n == "dropped_gun" or n == "revolver" then
+                if obj:IsA("Tool") then
+                    local part = obj:FindFirstChildWhichIsA("BasePart", true)
+                    if part then return part end
+                elseif obj:IsA("BasePart") then
+                    return obj
+                elseif obj:IsA("Model") then
+                    local part = obj:FindFirstChildWhichIsA("BasePart", true)
+                    if part then return part end
+                end
+            end
+        end
+        return nil
+    end
+    local function openGames()
+        if gamesWindow and gamesWindow.Parent then gamesWindow:Destroy(); gamesWindow=nil; return end
+        gamesWindow = Instance.new("ScreenGui")
+        gamesWindow.Name = "BLUE_MODE_GAMES_WINDOW"
+        gamesWindow.ResetOnSpawn = false
+        gamesWindow.DisplayOrder = PRIORITY.CONSOLE + 27
+        gamesWindow.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        BMH_ParentGui(gamesWindow)
+
+        local panel = Instance.new("Frame")
+        panel.Size = UDim2.new(0, 440, 0, 330)
+        panel.Position = UDim2.new(0.5, -220, 0.5, -165)
+        panel.BackgroundColor3 = Color3.fromRGB(13, 20, 35)
+        panel.BorderSizePixel = 0
+        panel.Active = true
+        panel.Parent = gamesWindow
+        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 12)
+        AddRainbowGlow(panel, 3)
+
+        local title = Instance.new("TextLabel")
+        title.Size = UDim2.new(1, -55, 0, 38)
+        title.Position = UDim2.new(0, 12, 0, 4)
+        title.BackgroundTransparency = 1
+        title.Text = "🎮 GAMES"
+        title.TextColor3 = Color3.new(1,1,1)
+        title.Font = Enum.Font.GothamBold
+        title.TextSize = 17
+        title.TextXAlignment = Enum.TextXAlignment.Left
+        title.Parent = panel
+        local close = Instance.new("TextButton")
+        close.Size = UDim2.new(0, 32, 0, 30)
+        close.Position = UDim2.new(1, -38, 0, 6)
+        close.BackgroundColor3 = Color3.fromRGB(165, 40, 40)
+        close.Text = "✕"
+        close.TextColor3 = Color3.new(1,1,1)
+        close.Font = Enum.Font.GothamBold
+        close.Parent = panel
+        Instance.new("UICorner", close).CornerRadius = UDim.new(0, 7)
+        close.MouseButton1Click:Connect(function() gamesWindow:Destroy(); gamesWindow=nil end)
+
+        local left = Instance.new("Frame")
+        left.Size = UDim2.new(0, 120, 1, -55)
+        left.Position = UDim2.new(0, 10, 0, 45)
+        left.BackgroundColor3 = Color3.fromRGB(22, 32, 50)
+        left.Parent = panel
+        Instance.new("UICorner", left).CornerRadius = UDim.new(0, 8)
+        local gameChoice = Instance.new("TextButton")
+        gameChoice.Size = UDim2.new(1, -12, 0, 42)
+        gameChoice.Position = UDim2.new(0, 6, 0, 8)
+        gameChoice.BackgroundColor3 = Color3.fromRGB(25, 105, 165)
+        gameChoice.Text = "🔪 MM2"
+        gameChoice.TextColor3 = Color3.new(1,1,1)
+        gameChoice.Font = Enum.Font.GothamBold
+        gameChoice.TextSize = 13
+        gameChoice.Parent = left
+        Instance.new("UICorner", gameChoice).CornerRadius = UDim.new(0, 7)
+
+        local right = Instance.new("Frame")
+        right.Size = UDim2.new(1, -150, 1, -55)
+        right.Position = UDim2.new(0, 140, 0, 45)
+        right.BackgroundColor3 = Color3.fromRGB(18, 28, 45)
+        right.Parent = panel
+        Instance.new("UICorner", right).CornerRadius = UDim.new(0, 8)
+        local heading = Instance.new("TextLabel")
+        heading.Size = UDim2.new(1, -16, 0, 28)
+        heading.Position = UDim2.new(0, 8, 0, 6)
+        heading.BackgroundTransparency = 1
+        heading.Text = "MURDER MYSTERY 2"
+        heading.TextColor3 = Color3.new(1,1,1)
+        heading.Font = Enum.Font.GothamBold
+        heading.TextSize = 13
+        heading.Parent = right
+        local status = Instance.new("TextLabel")
+        status.Size = UDim2.new(1, -16, 0, 35)
+        status.Position = UDim2.new(0, 8, 1, -40)
+        status.BackgroundTransparency = 1
+        status.Text = game.PlaceId == BMH_MM2_PLACE_ID and "MM2 detected." or "Join MM2 to use these actions."
+        status.TextColor3 = Color3.fromRGB(180, 205, 230)
+        status.Font = Enum.Font.Gotham
+        status.TextSize = 10
+        status.TextWrapped = true
+        status.Parent = right
+        local function actionButton(label, y, color, callback)
+            local b = Instance.new("TextButton")
+            b.Size = UDim2.new(1, -16, 0, 38)
+            b.Position = UDim2.new(0, 8, 0, y)
+            b.BackgroundColor3 = color
+            b.Text = label
+            b.TextColor3 = Color3.new(1,1,1)
+            b.Font = Enum.Font.GothamBold
+            b.TextSize = 12
+            b.Parent = right
+            Instance.new("UICorner", b).CornerRadius = UDim.new(0, 7)
+            b.MouseButton1Click:Connect(function()
+                if game.PlaceId ~= BMH_MM2_PLACE_ID then status.Text = "This action only works in MM2."; return end
+                local ok, message = callback()
+                status.Text = message or (ok and "Done." or "Not available.")
+            end)
+        end
+        actionButton("📍 TP TO SHERIFF", 42, Color3.fromRGB(30, 115, 175), function()
+            local target = findRolePlayer("sheriff")
+            if not target then return false, "Sheriff not detected this round." end
+            return teleportTo(target), "Teleported to Sheriff: " .. target.DisplayName
+        end)
+        actionButton("📍 TP TO MURDERER", 86, Color3.fromRGB(145, 45, 55), function()
+            local target = findRolePlayer("murderer")
+            if not target then return false, "Murderer not detected this round." end
+            return teleportTo(target), "Teleported to Murderer: " .. target.DisplayName
+        end)
+        actionButton("🔫 TP TO DROPPED GUN", 130, Color3.fromRGB(45, 120, 85), function()
+            local gunPart = findDroppedGun()
+            if not gunPart then return false, "No dropped Sheriff gun found." end
+            local char = LocalPlayer.Character
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            if not root then return false, "Your character is not ready." end
+            root.CFrame = gunPart.CFrame * CFrame.new(0, 3, 0)
+            return true, "Teleported to dropped gun."
+        end)
+        actionButton("📢 SAY SHERIFF", 174, Color3.fromRGB(35, 105, 155), function()
+            return sayRole("sheriff")
+        end)
+        actionButton("📢 SAY MURDERER", 218, Color3.fromRGB(125, 55, 65), function()
+            return sayRole("murderer")
+        end)
+    end
+        gamesButton.MouseButton1Click:Connect(openGames)
+    end)
+end
+
 local function BMH_GetHighlight(parent, name, adornee)
     local h = parent:FindFirstChild(name)
     if not h then
@@ -6394,11 +6729,13 @@ task.spawn(function()
             end
             BMH_WAS_ROUND_ACTIVE = active
             -- NPC-only grey fill, in every game, but never on real player characters.
-            -- Reapply to all currently streamed NPC models so highlights survive
-            -- character-part changes and NPCs entering Workspace while the player stands still.
             for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Model") then
-                    _G.BMH_ApplyNPCESP(obj)
+                if obj:IsA("Model") and obj:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(obj) then
+                    local h = BMH_GetHighlight(obj, BMH_NPC_HIGHLIGHT, obj)
+                    h.FillColor = Color3.fromRGB(128,128,128)
+                    h.OutlineColor = Color3.fromRGB(128,128,128)
+                    h.FillTransparency = 0.45
+                    h.OutlineTransparency = 0
                 end
             end
             -- Remove temporary role/gun highlights outside MM2.
